@@ -1,0 +1,11 @@
+{
+  "_doc": "How single soldiers decide in a fight (scripts/units/brain.gd). Distances in cells, times in seconds. Per-unit entries: cover = how much protection is worth, margin = how much better a place must be before he moves (steadier = higher), duck = chance per look to keep his head down while reloading.",
+  "think": 0.6, "fire_memory": 3.0, "commit": 5.0, "look": 4.5, "searches_per_step": 1,
+  "area": 3.5, "fight_radius": 1.6, "threats": 2,
+  "fire": 0.35, "step": 0.06, "margin": 0.15, "good_cover": 0.6, "low_cover": 0.7, "retreat": 0.3,
+  "duck_time": 0.8, "duck_hit_mult": 0.5,
+  "aim": {"hit": 5.0, "shared": 2.5, "weak": 1.2, "keep": 1.0},
+  "default": {"cover": 1.0, "margin": 1.0, "duck": 0.1},
+  "ub_rifleman": {"cover": 1.2, "margin": 0.8, "duck": 0.15},
+  "cc_android": {"cover": 0.9, "margin": 1.3, "duck": 0.04}
+}

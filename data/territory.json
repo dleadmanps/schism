@@ -1,0 +1,20 @@
+{
+  "_doc": "Land ownership and conversion (docs/TERRITORY.md). Distances in cells, times in seconds.",
+  "reach": 3,
+  "water_extra": 3,
+  "radius": 5,
+  "cell_time": 1.5,
+  "crew_exponent": 0.7,
+  "contest_range": 2.0,
+  "base_guard": 3,
+  "field_gap": 1,
+  "batch_time": 0.5,
+  "auto": {"retry": 4.0, "leave_out": 60.0, "danger": 9.0, "apart": 6.0},
+  "neutral_terrain": ["water", "ford", "bridge", "mountain"],
+  "water_terrain": ["water", "ford", "bridge"],
+  "ai": {
+    "first_worker": 75, "second_worker": 260, "third_worker": 540, "third_supply": 350, "rebuy_delay": 35, "good_work": 15, "worker_reserve": 15,
+    "danger_range": 9.0, "guard_range": 6.0, "hunt_range": 22.0, "guard_min_army": 10,
+    "site_spacing": 9.0, "site_enemy_hq": 17.0, "retry": 6.0, "stall": 12.0
+  }
+}

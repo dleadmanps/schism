@@ -1,0 +1,39 @@
+{
+  "_doc": "Global combat / terrain / logistics rules. Distances in tiles, times in seconds.",
+  "height": {
+    "levels": 3,
+    "level_m": 3.0, "mountain_m": 14.0,
+    "downhill_accuracy_per_level": 0.10,
+    "downhill_range_per_level": 0.75,
+    "uphill_accuracy_per_level": -0.15,
+    "sight_per_level": 1.5
+  },
+  "cover": {
+    "wall_gap": 0.3, "strength_worth": 0.5, "danger_memory": 60.0, "radius": 3.0, "fight_radius": 1.6, "threat_range": 14.0, "spot_spacing": 0.45,
+    "forest_hit_mult": 0.8,
+    "prop_hit_mult": {"tree": 0.65, "rock": 0.6, "boulder": 0.6, "debris": 0.6, "metal": 0.6, "ruin": 0.5}, "prop_reach": 0.6,
+    "wall_hit_mult": 0.5,
+    "crater_hit_mult": 0.65, "crater_splash_mult": 0.7,
+    "foxhole_hit_mult": 0.55,
+    "foxhole_splash_mult": 0.5,
+    "trench_hit_mult": 0.45,
+    "trench_splash_mult": 0.4,
+    "direct_hit_radius": 0.5,
+    "barricade_hit_mult": 0.5,
+    "barricade_reach": 0.95, "wall_reach": 1.3
+  },
+  "dig": {"time": 6.0},
+  "tunnel": {"dig_speed": 0.28, "team_exponent": 0.7, "max_team": 4, "travel_speed_mult": 0.6, "max_length": 45, "fight_front": 2, "melee": {"damage": 8, "cooldown": 1.0, "accuracy": 0.7},
+             "exit_cost": 20, "exit_time": 5.0,
+             "cave_in_min_damage": 200, "blocked_terrain": ["mountain"]},
+  "damage": {"min_fraction": 0.2},
+  "barricade": {"climb_cost": 1.2, "time": 1.1, "time_slow": {"ub_mortar": 1.6}, "gap": 0.31, "spread": 3.5},
+  "aura": {"max_stacks": 3},
+  "economy": {"start_supply": 200, "unit_cap": 60},
+  "fog": {"update_interval": 0.25, "texture_interval": 0.3, "unexplored": 0.93, "explored": 0.5},
+  "squad": {"leash": 3.5, "calm_time": 6.0, "order_chase": 12.0, "lost_time": 4.0, "spread_base": 0.35, "spread_per": 0.42, "packing": 0.5, "formation_gap": 1.1, "answer": {"farthest": 12.0, "recent": 4.0}, "reinforce_range": 5.0, "reinforce_interval": 1.5},
+  "separation": {"radius": {"infantry": 0.2, "robot": 0.22, "vehicle": 0.5, "boat": 0.55, "drone": 0.3}, "stiffness": 8.0, "max_speed": 2.0, "tree_radius": 0.22, "arrive_radius": 1.0, "stall_time": 0.7},
+  "render": {"scale_3d": 1.0, "scales": [1.0, 0.75, 0.6], "camera_pitch": 35.264, "camera_yaw": 45, "zoom_sizes": [16, 20, 26, 34, 46, 64, 90, 130], "zoom_default": 2},
+  "refuel": {"rate_per_sec": 0.2, "return_margin": 1.35},
+  "burn": {"duration": 9.0, "dps": 14.0}
+}

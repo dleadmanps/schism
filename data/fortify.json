@@ -1,0 +1,23 @@
+{
+  "_doc": "What grows by itself round buildings (scripts/core/fortify.gd, DESIGN 17, 22, 23). Angles in degrees from the side it faces, radii in cells. walls = arcs [from, to] on the ring `wall_ring`; holes, auto (automatic turret) and gun (manual), light (the kind in `light` for the side) = [angle, radius]. home = a line of heavy walls from map edge to map edge about wall_ring cells from the HQ (up to slack off it), using hills as wall, open where a road crosses (gate = cells beside the road that stay open); beside_gate = one by one along the line, two at each gate; in_front = cells before a gate where a plain barricade and a foxhole stand; camp = small things in the yard [x, y, step] as the camera sees it. at = s after the building was finished. limits = grown pieces per side, those of fallen buildings too, the HQ's own not counted.",
+  "home": {
+    "wall_ring": 5, "slack": 1, "tier": 2, "gate": 1.0,
+    "beside_gate": {"unbound": ["gun", "auto", "gun", "gun", "auto", "gun"], "concord": ["auto", "gun", "auto", "auto", "gun", "auto"]},
+    "in_front": 3, "camp": [[2, 2, 4], [-1, 2, 2], [-2, 0, 3], [0, -2, 2]], "camps": 2
+  },
+  "types": {"ub_post": "post", "cc_post": "post", "ub_farm": "farm", "cc_datacenter": "farm"},
+  "light": {"unbound": "gun", "concord": "auto"},
+  "plans": {
+    "post": {"wall_ring": 4.0, "steps": [
+      {"at": 40, "name": "Barricades", "walls": [[-28, 28]], "holes": [[52, 3.0]]},
+      {"at": 90, "name": "Flanks", "walls": [[50, 78], [-78, -50]], "holes": [[-52, 3.0]]},
+      {"at": 150, "name": "Turret", "auto": [[0, 3.0]]},
+      {"at": 240, "name": "Fully fortified", "gun": [[24, 3.0]], "tier": 2}]},
+    "farm": {"wall_ring": 3.6, "steps": [
+      {"at": 60, "name": "Barricades", "walls": [[-26, 26]], "holes": [[48, 3.6]]},
+      {"at": 150, "name": "Gun position", "light": [[-48, 3.6]]}]}
+  },
+  "limits": {"walls": 40, "holes": 12, "guns": 10},
+  "calm": 10.0, "place_every": 3.0, "regrow": 25.0, "mend": 0.01,
+  "tier": {"2": {"hp": 1.5, "damage": 1.35}}
+}

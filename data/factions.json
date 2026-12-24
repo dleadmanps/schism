@@ -1,0 +1,16 @@
+{
+  "unbound": {
+    "name": "The Unbound", "color": "c8722c", "hq": "ub_hq", "post": "ub_post", "barricade": "ub_barricade",
+    "units": ["ub_rifleman", "ub_shaman", "ub_hexer", "ub_technical", "ub_mortar", "ub_patrol_boat", "ub_worker"],
+    "start_units": {"ub_rifleman": 1, "ub_shaman": 1},
+    "abilities": ["napalm"], "tracer": "tracer",
+    "blurb": "Vietnam-era humans. Rifles, jeeps, mortars, river boats, napalm runs. Curses and elixirs. Tied to roads."
+  },
+  "concord": {
+    "name": "The Concord", "color": "3fa7d6", "hq": "cc_hq", "post": "cc_post", "barricade": "cc_barricade",
+    "units": ["cc_android", "cc_kamikaze", "cc_recon_drone", "cc_strike_drone", "cc_sentinel", "cc_commander", "cc_worker"],
+    "start_units": {"cc_android": 1, "cc_kamikaze": 1},
+    "abilities": ["orbital"], "tracer": "laser",
+    "blurb": "Humans who embraced AI. Drones, robots, lasers, orbital strikes. Short fuel, and lost without commanders."
+  }
+}

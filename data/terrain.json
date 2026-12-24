@@ -1,0 +1,14 @@
+{
+  "_doc": "speed = unit base speed (tiles/s, defined on road) x multiplier. 0 = impassable. air ignores terrain.",
+  "order": ["grass", "mud", "forest", "water", "road", "ruins", "ford", "bridge", "mountain"],
+  "speed": {
+    "foot":    {"grass": 0.60, "mud": 0.40, "forest": 0.45, "water": 0, "road": 1.0, "ruins": 0.55, "ford": 0.30, "bridge": 1.0, "mountain": 0},
+    "wheeled": {"grass": 0.40, "mud": 0.18, "forest": 0,    "water": 0, "road": 1.0, "ruins": 0.30, "ford": 0.15, "bridge": 1.0, "mountain": 0},
+    "tracked": {"grass": 0.85, "mud": 0.65, "forest": 0.50, "water": 0, "road": 1.0, "ruins": 0.70, "ford": 0.45, "bridge": 1.0, "mountain": 0},
+    "boat":    {"grass": 0, "mud": 0, "forest": 0, "water": 1.0, "road": 0, "ruins": 0, "ford": 0.45, "bridge": 0.8, "mountain": 0}
+  },
+  "slope_speed": {"foot": 0.75, "wheeled": 0.40, "tracked": 0.60, "boat": 1.0},
+  "trench_speed": 0.7,
+  "buildable": ["grass", "mud", "road", "ruins", "forest"],
+  "colors": {"grass": "5a7f3c", "mud": "6f5a3a", "forest": "2f5a2a", "water": "2f5f8f", "road": "8a8272", "ruins": "77736c", "ford": "5f8fa0", "bridge": "8a6a45", "mountain": "55524e"}
+}

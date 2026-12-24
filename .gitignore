@@ -1,0 +1,7 @@
+.godot/
+shots/
+references/
+__pycache__/
+*.pyc
+tools/blender/unit_preview/
+*.tmp

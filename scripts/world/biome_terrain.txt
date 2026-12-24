@@ -1,0 +1,99 @@
+	// ---- Concord land (scripts/world/biome.gd injects this block at the end of the terrain's fragment())
+	{
+		// calmer ground: fine detail is pulled toward the mean colour of its texture (the last mipmap), so soldiers stand out;
+		// blends between textures, stains and wet banks keep their full strength
+		vec3 mean = vec3(0.0);
+		float mw = 0.0;
+		for (int i = 0; i < 4; i++) {
+			ivec2 id = texture_ids[i];
+			mean += weights_id_0[i] * textureLod(_texture_array_albedo, vec3(0.5, 0.5, float(id.x)), 12.0).rgb * _texture_color_array[id.x].rgb;
+			mean += weights_id_1[i] * textureLod(_texture_array_albedo, vec3(0.5, 0.5, float(id.y)), 12.0).rgb * _texture_color_array[id.y].rgb;
+			mw += weights_id_0[i] + weights_id_1[i];
+		}
+		mean = mean / max(mw, 0.001) * color_map.rgb;
+		ALBEDO = mix(ALBEDO, mean, 0.42);
+		ALBEDO = mix(vec3(dot(ALBEDO, vec3(0.3, 0.59, 0.11))), ALBEDO, 0.86);
+		NORMAL_MAP_DEPTH *= 0.75;
+		if (bio_near) {
+			// first stage: the soil dries, darkens and cracks before anything of Concord shows
+			float bs = smoothstep(0.12, 0.62, bv);
+			if (bs > 0.002 && bk < 0.995) {
+				vec4 cn4 = bio_noise4(bp * 0.8 + (bio_noise4(bp * 2.6).xy - 0.5) * 0.7);
+				float crack = max(smoothstep(0.055, 0.0, abs(cn4.x - 0.5)), smoothstep(0.045, 0.0, abs(cn4.y - 0.5)) * 0.8);
+				float l0 = dot(ALBEDO, vec3(0.3, 0.59, 0.11));
+				vec3 burnt = mix(vec3(l0) * vec3(1.05, 0.86, 0.68), vec3(l0) * vec3(0.36, 0.31, 0.29), smoothstep(0.25, 0.9, bs));
+				ALBEDO = mix(ALBEDO, burnt, smoothstep(0.0, 0.45, bs)) * (1.0 - 0.72 * crack * smoothstep(0.25, 0.8, bs));
+				ROUGHNESS = mix(ROUGHNESS, 0.9, bs);
+			}
+			if (bk > 0.002) {
+				float road = 0.0;
+				for (int i = 0; i < 4; i++) road += weights_id_0[i] * float(texture_ids[i].x == 4) + weights_id_1[i] * float(texture_ids[i].y == 4);
+				road = clamp(road, 0.0, 1.0);
+				vec4 t_soil = texture(_texture_array_albedo, vec3(bp * 0.17, 2.0));
+				vec4 t_slag = texture(_texture_array_albedo, vec3(bp.yx * 0.13 + 3.0, 5.0));
+				vec4 t_ash = texture(_texture_array_albedo, vec3(bp * 0.26 + 7.0, 7.0));
+				vec4 n_soil = texture(_texture_array_normal, vec3(bp * 0.17, 2.0));
+				vec4 n_slag = texture(_texture_array_normal, vec3(bp.yx * 0.13 + 3.0, 5.0));
+				vec4 nb = bio_noise4(bp * 0.055);
+				float big = nb.x * 0.65 + bio_noise4(bp * 0.16 + 9.0).y * 0.35;
+				float steep = smoothstep(0.93, 0.78, w_normal.y);
+				float rocky = clamp(max(steep, smoothstep(0.52, 0.68, big + t_slag.a * 0.12)), 0.0, 1.0);
+				float ashy = smoothstep(0.50, 0.30, big - t_soil.a * 0.10) * (1.0 - steep);
+				const vec3 LW = vec3(0.3, 0.59, 0.11);
+				vec3 soil = mix(vec3(0.018, 0.017, 0.018), vec3(0.066, 0.058, 0.054), smoothstep(0.0, 0.28, dot(t_soil.rgb, LW)));
+				vec3 slag = mix(vec3(0.022, 0.023, 0.028), vec3(0.115, 0.117, 0.128), smoothstep(0.02, 0.50, dot(t_slag.rgb, LW)));
+				vec3 ash = mix(vec3(0.036, 0.034, 0.036), vec3(0.118, 0.112, 0.110), smoothstep(0.02, 0.45, dot(t_ash.rgb, LW)));
+				vec3 cc = mix(mix(soil, ash, ashy * 0.8), slag, rocky);
+				cc = mix(cc, mix(mix(vec3(0.044, 0.039, 0.037), vec3(0.080, 0.076, 0.075), ashy * 0.8), vec3(0.068, 0.069, 0.076), rocky), 0.45);
+				vec3 cn = normalize(mix(n_soil.xzy, n_slag.xzy, rocky));
+				// craters (alpha of the mask, one per cell): bowl, pale rim and thrown soil drawn into the shading
+				vec2 grad = vec2(0.0);
+				// linear filtering blends exactly the four nearest cells, and no crater reaches further than those
+				if (textureLod(biome_tex, bp / biome_size, 0.0).a < 0.999) {
+					ivec2 cid = ivec2(floor(bp / biome_cell - 0.5));
+					ivec2 lim = textureSize(biome_tex, 0) - 1;
+					float wob = (bio_noise4(bp * 1.3).y - 0.5) * 0.6;
+					for (int ci = 0; ci < 4; ci++) {
+						ivec2 q = clamp(cid + ivec2(ci & 1, ci >> 1), ivec2(0), lim);
+						if (texelFetch(biome_tex, q, 0).a > 0.5) continue;
+						vec2 dv = bp - (vec2(q) + 0.5) * biome_cell;
+						float cr = mix(1.6, 2.0, texelFetch(bio_noise_tex, q, 0).x) * smoothstep(0.2, 1.0, bk);
+						float dn = (length(dv) + wob) / max(cr, 0.01);
+						if (dn > 1.95) continue;
+						float inside = smoothstep(1.02, 0.80, dn);
+						float rim = exp(-pow((dn - 1.05) / 0.16, 2.0));
+						grad += normalize(dv + 0.001) * (inside * dn * 0.75 - smoothstep(1.0, 1.1, dn) * smoothstep(1.7, 1.1, dn) * 0.4) * (1.0 - road);
+						cc *= mix(1.0, 0.45, inside * (1.0 - road) * (1.0 - 0.5 * dn));
+						cc += (vec3(0.032, 0.030, 0.029) * rim + vec3(0.05) * smoothstep(1.95, 1.1, dn) * step(1.0, dn)
+							* bio_noise4(vec2(atan(dv.y, dv.x) * 4.0, 1.0) + vec2(q)).z) * (1.0 - road);
+					}
+				}
+				float lum0 = dot(ALBEDO, LW);
+				cc = mix(cc, vec3(0.045, 0.044, 0.046) + vec3(0.36, 0.35, 0.35) * lum0, road * 0.85);
+				cc *= clamp(0.55 + dot(color_map.rgb, vec3(0.34)), 0.25, 1.35);       // scorch and wet banks still show
+				ALBEDO = mix(ALBEDO, cc, bk);
+				NORMAL_MAP = mix(NORMAL_MAP, mix(cn, vec3(0.5, 0.5, 1.0), road * 0.5) , bk * 0.75);
+				ROUGHNESS = mix(ROUGHNESS, mix(0.86, 0.62, rocky), bk);
+				SPECULAR = mix(SPECULAR, 0.35, bk);
+				vec3 wn = normalize(w_normal - vec3(-grad.x, 0.0, -grad.y) * bk);
+				NORMAL = normalize(mix(NORMAL, mat3(VIEW_MATRIX) * wn, bk));
+			}
+			if (bm.g > 0.01) {
+				// a few embers while it burns, pale green sparks while it heals; never a line
+				float speck = smoothstep(0.86, 0.97, bio_noise4(bp * 6.0 + TIME * 0.25).x) * smoothstep(0.15, 0.4, bv) * smoothstep(0.75, 0.5, bv);
+				EMISSION += mix(vec3(0.05, 0.22, 0.12), vec3(1.1, 0.26, 0.04), bm.b) * speck * min(bm.g, 1.0);
+			}
+		}
+	}
+	// ---- blood, oil and soot (scripts/fx/stains.gd)
+	if (stain_on) {
+		vec2 st_uv = v_vertex.xz / stain_size;
+		vec2 st_c = texture(stain_tex, st_uv).ra;
+		if (st_c.r + st_c.g > 0.01) {
+			float st_wet;
+			ALBEDO = stain_cover(ALBEDO, st_c, texture(stain_time_tex, st_uv).r, st_wet);
+			ROUGHNESS = mix(ROUGHNESS, 0.34, st_wet * 0.8);
+			SPECULAR = mix(SPECULAR, 0.3, st_wet);
+			NORMAL_MAP = mix(NORMAL_MAP, vec3(0.5, 0.5, 1.0), st_wet * 0.6);
+		}
+	}

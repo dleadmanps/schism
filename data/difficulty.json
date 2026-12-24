@@ -1,0 +1,10 @@
+{
+  "_doc": "Levels of a computer that faces a human (docs/DESIGN.md, evening revision, 16). AI against AI has none of this. income = factor on all it earns. quiet = match time (s) before which nothing of it attacks the human's ground. first_attack = squads in its first attack, 0 = as many as it likes at any time; growth = squads more in each later one, pause = s between two, surplus_army = supply value of the army up to which spare supply buys still more troops and posts, -1 = no limit.",
+  "default": "easy",
+  "order": ["easy", "normal", "hard"],
+  "levels": {
+    "easy": {"name": "Easy", "income": 0.5, "quiet": 300, "first_attack": 2, "growth": 1, "pause": 90, "surplus_army": 0},
+    "normal": {"name": "Normal", "income": 0.75, "quiet": 180, "first_attack": 3, "growth": 2, "pause": 60, "surplus_army": 600},
+    "hard": {"name": "Hard", "income": 1.0, "quiet": 0, "first_attack": 0, "growth": 0, "pause": 0, "surplus_army": -1}
+  }
+}
